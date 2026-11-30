@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#f4fffc", "surface-variant": "#d8e3fb", "inverse-primary": "#6bd8cb", "on-surface": "#111c2d", "tertiary": "#006947", "outline-variant": "#bcc9c6", "error": "#ba1a1a", "inverse-surface": "#263143", "surface-bright": "#f9f9ff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#6bd8cb", "primary-container": "#008378", "surface": "#f9f9ff", "surface-container-low": "#f0f3ff", "on-error": "#ffffff", "tertiary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#005049", "on-tertiary-container": "#f5fff6", "on-background": "#111c2d", "on-secondary-fixed": "#40000c", "primary": "#00685f", "on-secondary": "#ffffff", "secondary-fixed": "#ffdada", "surface-container": "#e7eeff", "surface-container-highest": "#d8e3fb", "tertiary-container": "#00855b", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#00201d", "surface-dim": "#cfdaf2", "on-primary": "#ffffff", "secondary-fixed-dim": "#ffb3b6", "secondary": "#ba0035", "surface-container-high": "#dee8ff", "on-secondary-fixed-variant": "#920028", "surface-tint": "#006a61", "on-error-container": "#93000a", "outline": "#6d7a77", "on-tertiary-fixed-variant": "#005236", "background": "#f9f9ff", "on-surface-variant": "#3d4947", "secondary-container": "#e21e49", "primary-fixed": "#89f5e7", "on-secondary-container": "#fffbff", "inverse-on-surface": "#ecf1ff", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#002113" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1rem", "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"] }, fontSize: { "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "display-lg": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "fontWeight": "600" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-lg": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f9f9ff;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="w-full flex items-center justify-between px-space-md pt-2 pb-1 text-on-surface-variant"><span class="font-label-sm text-label-sm font-semibold tracking-normal text-on-surface">21:42</span><div class="flex items-center gap-1.5 text-on-surface"><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span><div class="flex items-center gap-0.5 ml-0.5"><span class="font-label-sm text-label-sm font-semibold text-on-surface">85%</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div></div><div class="h-14 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-2.5 min-w-0"><img alt="Kavach Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuVDTcDg4edgaqyYOrkoNeY7Mk7c_4_fghJV5vB8wsC3XROANr5KdjGFWZBNm-AvO6LoSjpvnGQsf5iNIBKdkOSBPQvIRTX3xJp8_JymXH3Oqfjf_gp4I1u9VBNJpCRlhahqxDTMqkvRcEQp8fuILKRzdhC-K1Vh6r40_5a2vcdjMY5ycqJIYo55zR3CQrIcCaQlmApZ5gkUVv8kLiY9ltLk8qAAik0UByUX_nACk"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-primary tracking-tight leading-tight truncate">Kavach</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate -mt-0.5">Safe Walk</span></div></div><div class="flex items-center gap-2 flex-shrink-0"><div class="inline-flex items-center gap-1 bg-surface-container-low px-2.5 py-1 rounded-full text-primary"><span class="material-symbols-outlined text-[14px] text-tertiary">my_location</span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">GPS High</span></div><button aria-label="Profile" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Gf6hUp5SdEhG7OMB3o1Bg94jHQIemvAUw3XFY5E7i9nlkwZavgMr7yqVxJFs8TfedZl5Hddt5XHX75MUeSPQuS4_WEigUMF6qvbomDZi7D5SrStPy6V5SypHp5swNR5HRn4El0wBBKy8YCFKYGUWIcPhhOMY5VPzCgAlIb-t3xFaeYkaqG1tJ0iDRcr5FvNyQ0HrtXcmmd4CduAMsIAr1IByaZpBS5J_yd0UHLE"/></button></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full relative">
+<!-- Interactive Visual Map Container -->
+<div class="relative w-full h-[512px] bg-surface-container-low overflow-hidden select-none">
+<!-- Stylized Map Canvas with Grid, Roads and Parks -->
+<svg class="absolute inset-0 w-full h-full object-cover text-surface-container-high/60" preserveaspectratio="none" viewbox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- Safe Route Glow Filter -->
+<filter height="140%" id="teal-glow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="0" flood-color="#008378" flood-opacity="0.35" stddeviation="3"></fedropshadow>
+</filter>
+<pattern height="24" id="street-dots" patternunits="userSpaceOnUse" width="24" x="0" y="0">
+<circle cx="2" cy="2" fill="#bcc9c6" opacity="0.35" r="1.2"></circle>
+</pattern>
+</defs>
+<!-- Ambient Dot Pattern Grid -->
+<rect fill="url(#street-dots)" height="100%" width="100%"></rect>
+<!-- Neighborhood Parks / Safe Green Clusters -->
+<path d="M-20,120 Q60,110 110,160 T170,220 L90,290 L-30,220 Z" fill="#6ffbbe" fill-opacity="0.15"></path>
+<path d="M280,30 Q330,10 390,40 T440,110 L370,160 L260,80 Z" fill="#6ffbbe" fill-opacity="0.15"></path>
+<!-- Major Roads Network -->
+<path d="M-20,90 C120,95 240,80 420,120" fill="none" stroke="#d8e3fb" stroke-linecap="round" stroke-width="14"></path>
+<path d="M80,-20 C85,150 90,300 70,520" fill="none" stroke="#d8e3fb" stroke-linecap="round" stroke-width="12"></path>
+<path d="M290,-20 C270,140 280,320 310,520" fill="none" stroke="#d8e3fb" stroke-linecap="round" stroke-width="16"></path>
+<path d="M-30,340 C140,310 270,350 430,320" fill="none" stroke="#d8e3fb" stroke-linecap="round" stroke-width="16"></path>
+<!-- Lit Walkable Path Segment -->
+<path d="M75,250 C120,248 180,240 210,210 T280,180" fill="none" opacity="0.45" stroke="#6bd8cb" stroke-linecap="round" stroke-width="10"></path>
+<path d="M75,250 C120,248 180,240 210,210 T280,180" fill="none" filter="url(#teal-glow)" id="routePath" stroke="#008378" stroke-dasharray="6,4" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Safe Foot-Traffic Flow Indicator -->
+<circle cx="160" cy="235" fill="#006947" r="4.5">
+<animate attributename="opacity" dur="2s" repeatcount="indefinite" values="0.3;1;0.3"></animate>
+</circle>
+<circle cx="230" cy="200" fill="#006947" r="4.5">
+<animate attributename="opacity" dur="2s" repeatcount="indefinite" values="1;0.3;1"></animate>
+</circle>
+</svg>
+<!-- Map Floating Controls & Search Zone -->
+<div class="absolute top-3 left-4 right-4 z-20 flex flex-col gap-2">
+<!-- Search Bar -->
+<div class="w-full bg-surface-container-lowest/95 backdrop-blur-md rounded-2xl shadow-lg p-1.5 flex items-center gap-2">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<div class="flex-1 min-w-0">
+<input class="w-full bg-transparent font-label-md text-label-md text-on-surface placeholder:text-outline focus:outline-none truncate" placeholder="Where are you walking to?" type="text" value="Green Park Metro Gate 2"/>
+</div>
+<button aria-label="Voice search" class="w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Quick Bookmark Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-on-surface hover:bg-surface-container transition-all flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home (1.2 km)</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-on-surface hover:bg-surface-container transition-all flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">apartment</span>
+<span class="font-label-sm text-label-sm">Work Studio</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm text-on-surface hover:bg-surface-container transition-all flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+<span class="font-label-sm text-label-sm">Blue Tokai</span>
+</button>
+</div>
+</div>
+<!-- Live Telemetry Status Pill (Floating) -->
+<div class="absolute top-28 left-4 z-10">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest/90 backdrop-blur-md rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Streetlights Active (100%)</span>
+</div>
+</div>
+<!-- Re-center and Layer Buttons Floating Right -->
+<div class="absolute right-4 top-28 z-10 flex flex-col gap-2">
+<button aria-label="Recenter map" class="w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md text-on-surface-variant flex items-center justify-center hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">navigation</span>
+</button>
+<button aria-label="Layers" class="w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md text-on-surface-variant flex items-center justify-center hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</button>
+</div>
+<!-- Verified Safe Zone Map Badges & Markers -->
+<!-- Marker 1: Police Chowki Safe Point -->
+<div class="absolute top-[28%] left-[62%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md px-2 py-1 rounded-lg shadow-md flex items-center gap-1.5 mb-1 whitespace-nowrap transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">local_police</span>
+<div class="flex flex-col leading-none">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Police Post</span>
+<span class="text-[10px] text-on-surface-variant">450m • Sadar Chowki</span>
+</div>
+</div>
+<div class="w-3.5 h-3.5 rotate-45 bg-primary -mt-2.5 rounded-[2px] shadow-sm"></div>
+</div>
+<!-- Marker 2: 24/7 Pharmacy Safe Zone -->
+<div class="absolute top-[48%] left-[24%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md px-2 py-1 rounded-lg shadow-md flex items-center gap-1.5 mb-1 whitespace-nowrap transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+<div class="flex flex-col leading-none">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">24/7 Apollo</span>
+<span class="text-[10px] text-tertiary font-semibold">300m • Well-lit</span>
+</div>
+</div>
+<div class="w-3.5 h-3.5 rotate-45 bg-tertiary -mt-2.5 rounded-[2px] shadow-sm"></div>
+</div>
+<!-- Marker 3: Metro Station Transit Beacon -->
+<div class="absolute top-[34%] right-[8%] -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md px-2.5 py-1 rounded-lg shadow-md flex items-center gap-1.5 mb-1 whitespace-nowrap transition-transform duration-200 group-hover:scale-105">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">directions_subway</span>
+<div class="flex flex-col leading-none">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Metro Safe Hub</span>
+<span class="text-[10px] text-on-surface-variant">650m • CCTV 24h</span>
+</div>
+</div>
+<div class="w-3.5 h-3.5 rotate-45 bg-primary -mt-2.5 rounded-[2px] shadow-sm"></div>
+</div>
+<!-- Marker 4: 24/7 Fuel Station & Well-lit Plaza -->
+<div class="absolute bottom-[28%] right-[22%] -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<div class="bg-surface-container-lowest/95 backdrop-blur-md px-2 py-1 rounded-lg shadow-md flex items-center gap-1 mb-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-[14px] text-primary-container" style="font-variation-settings: 'FILL' 1;">local_gas_station</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">HP Plaza • Staffed</span>
+</div>
+<div class="w-2.5 h-2.5 rotate-45 bg-primary-container -mt-2 rounded-[1px]"></div>
+</div>
+<!-- Current User Location Pulse Pin -->
+<div class="absolute top-[52%] left-[19%] -translate-x-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center">
+<div class="absolute w-12 h-12 rounded-full bg-primary/20 animate-ping"></div>
+<div class="absolute w-8 h-8 rounded-full bg-primary/30"></div>
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-lg border-2 border-surface-container-lowest">
+<div class="w-1.5 h-1.5 rounded-full bg-on-primary"></div>
+</div>
+</div>
+<!-- Walking Destination Flag Pin -->
+<div class="absolute top-[37%] left-[71%] -translate-x-1/2 -translate-y-full flex flex-col items-center pointer-events-none">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+</div>
+<div class="w-1 h-3 bg-secondary rounded-full -mt-0.5"></div>
+</div>
+</div>
+<!-- Bottom Sheet: Start Safe Walk Session -->
+<div class="relative w-full -mt-8 z-30 bg-surface rounded-t-3xl shadow-[0_-8px_30px_rgba(17,28,45,0.08)] px-5 pt-3 pb-6 flex flex-col gap-4">
+<!-- Sheet Drag Handle Indicator -->
+<div class="w-12 h-1.5 bg-outline-variant/60 rounded-full mx-auto"></div>
+<!-- Header & Route Safety Score Card -->
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Live Accompaniment</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Start Safe Walk</h2>
+</div>
+<!-- Verified Safety Index Pill -->
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tertiary-fixed/40 text-tertiary font-bold flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div class="flex flex-col items-end leading-none">
+<span class="font-label-sm text-label-sm font-bold">94% Safe</span>
+<span class="text-[9px] text-tertiary/80 uppercase">Audited</span>
+</div>
+</div>
+</div>
+<!-- Route Contextual Intelligence Banner -->
+<div class="w-full bg-surface-container-low rounded-2xl p-3.5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-tertiary flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">light_mode</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md font-semibold text-on-surface truncate">Optimal Route: High Foot-Traffic</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">0.9 km • 4 verified CCTV booths • 3 Safe Havens</p>
+</div>
+</div>
+<!-- ETA Selection Chips -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Target Arrival Time</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary" id="selectedTimeBadge">In 15 mins (21:57)</span>
+</div>
+<div class="grid grid-cols-4 gap-2" id="etaChipsContainer">
+<button class="eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-primary-container text-on-primary-container shadow-sm" data-eta="15" type="button">
+          15 min
+        </button>
+<button class="eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high" data-eta="30" type="button">
+          30 min
+        </button>
+<button class="eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high" data-eta="45" type="button">
+          45 min
+        </button>
+<button class="eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high flex items-center justify-center gap-1" data-eta="custom" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Set</span>
+</button>
+</div>
+</div>
+<!-- Material 3 Safety Dead-man Switch Toggle Card -->
+<div class="bg-surface-container-low rounded-2xl p-3.5 flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-error-container text-error flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">timer_3</span>
+</div>
+<div class="flex-1 min-w-0 pr-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Auto-trigger SOS if check-in missed</span>
+<!-- Material Switch Component -->
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out focus:outline-none" id="sosSwitchBtn" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow-md ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5" id="switchThumb"></span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+          We prompt for your discrete PIN. If unverified within 60s, dispatch is alerted and your live voice stream opens.
+        </p>
+</div>
+</div>
+<!-- Live Circle Sharing Status Pill -->
+<div class="flex items-center justify-between px-1 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-primary ring-2 ring-surface">RK</div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-tertiary ring-2 ring-surface">MA</div>
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold ring-2 ring-surface">+2</div>
+</div>
+<span class="font-label-sm text-label-sm">4 Guardians on standby</span>
+</div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+<span class="font-label-sm text-label-sm font-semibold">Low Latency</span>
+</div>
+</div>
+<!-- Primary Action CTA Button: Launch Safe Walk -->
+<button class="w-full h-14 bg-primary text-on-primary rounded-2xl font-label-lg text-label-lg font-bold flex items-center justify-center gap-3 shadow-lg hover:bg-primary-container active:scale-[0.99] transition-all" id="startSafeWalkBtn" type="button">
+<span class="material-symbols-outlined text-[24px]">satellite_alt</span>
+<span>Share Live Trip with Circle</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+  // Simple interactive handling for Safe Walk UI
+  (function() {
+    // ETA chips toggle state
+    const etaButtons = document.querySelectorAll('.eta-btn');
+    const badge = document.getElementById('selectedTimeBadge');
+    
+    etaButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        etaButtons.forEach(b => {
+          b.className = 'eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-on-surface-variant hover:bg-surface-container-high';
+        });
+        btn.className = 'eta-btn py-2.5 px-1 rounded-xl font-label-md text-label-md font-semibold text-center transition-all bg-primary-container text-on-primary-container shadow-sm';
+        
+        const val = btn.getAttribute('data-eta');
+        if (badge) {
+          if (val === 'custom') {
+            badge.textContent = 'Custom Arrival Time';
+          } else {
+            const date = new Date(Date.now() + parseInt(val) * 60000);
+            const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            badge.textContent = `In ${val} mins (${timeStr})`;
+          }
+        }
+      });
+    });
+
+    // Switch Toggle Logic
+    const toggleBtn = document.getElementById('sosSwitchBtn');
+    const thumb = document.getElementById('switchThumb');
+    let isChecked = true;
+
+    if (toggleBtn && thumb) {
+      toggleBtn.addEventListener('click', () => {
+        isChecked = !isChecked;
+        toggleBtn.setAttribute('aria-checked', isChecked.toString());
+        if (isChecked) {
+          toggleBtn.className = 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 ease-in-out focus:outline-none';
+          thumb.className = 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow-md ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5';
+        } else {
+          toggleBtn.className = 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full bg-surface-container-highest transition-colors duration-200 ease-in-out focus:outline-none';
+          thumb.className = 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-surface-variant shadow-md ring-0 transition duration-200 ease-in-out translate-x-0.5 mt-0.5 ml-0.5';
+        }
+      });
+    }
+
+    // Launch feedback interaction
+    const actionBtn = document.getElementById('startSafeWalkBtn');
+    if (actionBtn) {
+      actionBtn.addEventListener('click', () => {
+        const originalContent = actionBtn.innerHTML;
+        actionBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[22px] animate-spin">progress_activity</span>
+          <span>Transmitting Coordinates...</span>
+        `;
+        actionBtn.classList.replace('bg-primary', 'bg-tertiary-container');
+        setTimeout(() => {
+          actionBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            <span>Walk Session Active</span>
+          `;
+        }, 1200);
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="[&amp;&gt;div]:bg-primary-container/15 text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[72px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="home" href="#"><div class="px-4 py-1 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined text-[22px]">shield</span></div><span class="font-label-sm text-label-sm tracking-tight">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[72px] h-12 rounded-xl transition-all gap-0.5 group [&amp;&gt;div]:bg-primary-container/15 text-primary font-semibold" data-path="safe-walk" href="#"><div class="px-4 py-1 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined text-[22px]">near_me</span></div><span class="font-label-sm text-label-sm tracking-tight">Safe Walk</span></a><a class="flex flex-col items-center justify-center min-w-[72px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="circle" href="#"><div class="px-4 py-1 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined text-[22px]">diversity_1</span></div><span class="font-label-sm text-label-sm tracking-tight">Circle</span></a><a class="flex flex-col items-center justify-center min-w-[72px] h-12 rounded-xl text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="settings" href="#"><div class="px-4 py-1 rounded-full flex items-center justify-center transition-all"><span class="material-symbols-outlined text-[22px]">tune</span></div><span class="font-label-sm text-label-sm tracking-tight">Settings</span></a></div><div class="w-full flex justify-center pb-1.5 pt-0.5"><div class="w-32 h-1 rounded-full bg-on-surface/20"></div></div></nav></body></html>

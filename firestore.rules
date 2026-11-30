@@ -1,0 +1,237 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidAlertMode(mode) {
+      return mode is string && (mode == 'DISCREET' || mode == 'LOUD_SIREN');
+    }
+
+    function isValidSafetyPreferences(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             isValidAlertMode(data.alertMode) &&
+             data.offlineSmsFallback is bool &&
+             data.triggerPowerButton3x is bool &&
+             data.triggerLockScreenSos is bool &&
+             data.triggerVoiceActivation is bool &&
+             data.triggerShakeAlert is bool &&
+             data.safeWalkAutoSos is bool &&
+             data.fakeCallerName is string && data.fakeCallerName.size() >= 1 && data.fakeCallerName.size() <= 60 &&
+             data.fakeCallerPhone is string && data.fakeCallerPhone.size() >= 1 && data.fakeCallerPhone.size() <= 30 &&
+             data.fakeCallScript is string && data.fakeCallScript.size() >= 1 && data.fakeCallScript.size() <= 300 &&
+             data.fakeCallDelaySeconds is int && data.fakeCallDelaySeconds >= 0 && data.fakeCallDelaySeconds <= 60 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTrustedContact(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.relation is string && data.relation.size() >= 1 && data.relation.size() <= 40 &&
+             data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 30 &&
+             data.channelsLabel is string && data.channelsLabel.size() >= 1 && data.channelsLabel.size() <= 80 &&
+             data.primaryGuardian is bool &&
+             data.emergencyRelay is bool &&
+             (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500)) &&
+             data.statusLabel is string && data.statusLabel.size() >= 1 && data.statusLabel.size() <= 60 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSafeWalkSession(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 120 &&
+             data.etaMinutes is int && data.etaMinutes >= 5 && data.etaMinutes <= 240 &&
+             data.autoSosOnMissedCheckIn is bool &&
+             data.status is string && (data.status == 'ACTIVE' || data.status == 'COMPLETED' || data.status == 'ESCALATED') &&
+             data.safetyScore is int && data.safetyScore >= 0 && data.safetyScore <= 100 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSosIncident(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.caseCode is string && data.caseCode.size() >= 1 && data.caseCode.size() <= 24 &&
+             isValidAlertMode(data.alertMode) &&
+             data.locationLabel is string && data.locationLabel.size() >= 1 && data.locationLabel.size() <= 160 &&
+             data.status is string && (data.status == 'ACTIVE' || data.status == 'RESOLVED') &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // User-scoped Safety Preferences
+    match /users/{userId}/settings/{settingId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(settingId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(settingId) &&
+                       settingId == 'preferences' &&
+                       incoming().keys().hasAll([
+                         'userId', 'alertMode', 'offlineSmsFallback',
+                         'triggerPowerButton3x', 'triggerLockScreenSos',
+                         'triggerVoiceActivation', 'triggerShakeAlert',
+                         'safeWalkAutoSos', 'fakeCallerName', 'fakeCallerPhone',
+                         'fakeCallScript', 'fakeCallDelaySeconds',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'alertMode', 'offlineSmsFallback',
+                         'triggerPowerButton3x', 'triggerLockScreenSos',
+                         'triggerVoiceActivation', 'triggerShakeAlert',
+                         'safeWalkAutoSos', 'fakeCallerName', 'fakeCallerPhone',
+                         'fakeCallScript', 'fakeCallDelaySeconds',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSafetyPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(settingId) &&
+                       isValidSafetyPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'alertMode', 'offlineSmsFallback',
+                           'triggerPowerButton3x', 'triggerLockScreenSos',
+                           'triggerVoiceActivation', 'triggerShakeAlert',
+                           'safeWalkAutoSos', 'fakeCallerName', 'fakeCallerPhone',
+                           'fakeCallScript', 'fakeCallDelaySeconds', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(settingId);
+    }
+
+    // User-scoped Trusted Circle Contacts (PII isolated to owner)
+    match /users/{userId}/contacts/{contactId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(contactId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(contactId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'relation', 'phone', 'channelsLabel',
+                         'primaryGuardian', 'emergencyRelay', 'statusLabel',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'relation', 'phone', 'channelsLabel',
+                         'primaryGuardian', 'emergencyRelay', 'avatarUrl',
+                         'statusLabel', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTrustedContact(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(contactId) &&
+                       isValidTrustedContact(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'name', 'relation', 'phone', 'channelsLabel',
+                           'primaryGuardian', 'avatarUrl', 'statusLabel', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(contactId);
+    }
+
+    // User-scoped Safe Walk Sessions (Terminal state locked once COMPLETED or ESCALATED)
+    match /users/{userId}/safe_walks/{walkId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(walkId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(walkId) &&
+                       incoming().status == 'ACTIVE' &&
+                       incoming().keys().hasAll([
+                         'userId', 'destination', 'etaMinutes', 'autoSosOnMissedCheckIn',
+                         'status', 'safetyScore', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'destination', 'etaMinutes', 'autoSosOnMissedCheckIn',
+                         'status', 'safetyScore', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSafeWalkSession(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(walkId) &&
+                       isValidSafeWalkSession(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       existing().status == 'ACTIVE' &&
+                       (
+                         // Action: Complete or Escalate Safe Walk
+                         (incoming().status in ['COMPLETED', 'ESCALATED'] &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                         // Action: Update Active Walk ETA or Auto-SOS toggle
+                         (incoming().status == 'ACTIVE' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['etaMinutes', 'autoSosOnMissedCheckIn', 'updatedAt']))
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(walkId);
+    }
+
+    // User-scoped SOS Incidents (Terminal state locked once RESOLVED)
+    match /users/{userId}/sos_incidents/{incidentId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(incidentId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(incidentId) &&
+                       incoming().status == 'ACTIVE' &&
+                       incoming().keys().hasAll([
+                         'userId', 'caseCode', 'alertMode', 'locationLabel',
+                         'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'caseCode', 'alertMode', 'locationLabel',
+                         'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidSosIncident(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(incidentId) &&
+                       isValidSosIncident(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().caseCode == existing().caseCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       existing().status == 'ACTIVE' &&
+                       (
+                         // Action: Resolve SOS via Slide-To-Mark-Safe
+                         (incoming().status == 'RESOLVED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                         // Action: Update live location or alert mode during active SOS
+                         (incoming().status == 'ACTIVE' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['locationLabel', 'alertMode', 'updatedAt']))
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(incidentId);
+    }
+  }
+}

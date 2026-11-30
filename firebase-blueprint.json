@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "SafetyPreferences": {
+      "title": "SafetyPreferences",
+      "description": "Per-user safety settings, alert mode, discreet fake call configuration, and instant trigger toggles.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "alertMode": {
+          "type": "string",
+          "enum": ["DISCREET", "LOUD_SIREN"],
+          "description": "Default emergency alert audio mode."
+        },
+        "offlineSmsFallback": {
+          "type": "boolean",
+          "description": "Whether encrypted SMS fallback is enabled when mobile data is unavailable."
+        },
+        "triggerPowerButton3x": {
+          "type": "boolean",
+          "description": "Enable Power Button 3x SOS trigger."
+        },
+        "triggerLockScreenSos": {
+          "type": "boolean",
+          "description": "Enable Lock Screen SOS & Floating Button trigger."
+        },
+        "triggerVoiceActivation": {
+          "type": "boolean",
+          "description": "Enable discreet voice trigger."
+        },
+        "triggerShakeAlert": {
+          "type": "boolean",
+          "description": "Enable accelerometer shake panic trigger."
+        },
+        "safeWalkAutoSos": {
+          "type": "boolean",
+          "description": "Auto-trigger SOS if Safe Walk check-in is missed."
+        },
+        "fakeCallerName": {
+          "type": "string",
+          "description": "Caller display name for Discreet Fake Call."
+        },
+        "fakeCallerPhone": {
+          "type": "string",
+          "description": "Caller phone number label for Discreet Fake Call."
+        },
+        "fakeCallScript": {
+          "type": "string",
+          "description": "Spoken exit script played when the discreet fake call is accepted."
+        },
+        "fakeCallDelaySeconds": {
+          "type": "integer",
+          "description": "Delay in seconds before triggering Discreet Fake Call."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "alertMode",
+        "offlineSmsFallback",
+        "triggerPowerButton3x",
+        "triggerLockScreenSos",
+        "triggerVoiceActivation",
+        "triggerShakeAlert",
+        "safeWalkAutoSos",
+        "fakeCallerName",
+        "fakeCallerPhone",
+        "fakeCallScript",
+        "fakeCallDelaySeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "A trusted guardian in the user's Safety Circle who receives SOS alerts and live location.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name of the guardian."
+        },
+        "relation": {
+          "type": "string",
+          "description": "Relationship label (e.g., Mom, Sister, Flatmate, Family, Friend, Partner, Colleague, 112)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number or emergency dispatch identifier."
+        },
+        "channelsLabel": {
+          "type": "string",
+          "description": "Enabled notification channels description."
+        },
+        "primaryGuardian": {
+          "type": "boolean",
+          "description": "Marks the primary priority guardian."
+        },
+        "emergencyRelay": {
+          "type": "boolean",
+          "description": "Marks official emergency dispatch contact such as 112."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional portrait URL for the guardian."
+        },
+        "statusLabel": {
+          "type": "string",
+          "description": "Live status label shown during active emergency protocol."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "relation",
+        "phone",
+        "channelsLabel",
+        "primaryGuardian",
+        "emergencyRelay",
+        "statusLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SafeWalkSession": {
+      "title": "SafeWalkSession",
+      "description": "A live Safe Walk accompaniment session with ETA, destination, and check-in state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "destination": {
+          "type": "string",
+          "description": "Target walking destination name."
+        },
+        "etaMinutes": {
+          "type": "integer",
+          "description": "Selected arrival duration in minutes."
+        },
+        "autoSosOnMissedCheckIn": {
+          "type": "boolean",
+          "description": "Whether missed check-in automatically escalates to SOS."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "COMPLETED", "ESCALATED"],
+          "description": "Lifecycle status of the Safe Walk session."
+        },
+        "safetyScore": {
+          "type": "integer",
+          "description": "Audited route safety percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "destination",
+        "etaMinutes",
+        "autoSosOnMissedCheckIn",
+        "status",
+        "safetyScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SosIncident": {
+      "title": "SosIncident",
+      "description": "An active or resolved SOS emergency protocol broadcast event.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "caseCode": {
+          "type": "string",
+          "description": "Dispatch tracking code (e.g., #KV-8921)."
+        },
+        "alertMode": {
+          "type": "string",
+          "enum": ["DISCREET", "LOUD_SIREN"],
+          "description": "Alert mode active during this SOS broadcast."
+        },
+        "locationLabel": {
+          "type": "string",
+          "description": "Human-readable address or coordinates string."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "RESOLVED"],
+          "description": "Whether the SOS incident is currently active or resolved."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "caseCode",
+        "alertMode",
+        "locationLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SafetyPreferences" },
+      "description": "User-scoped safety preferences and trigger configurations."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/TrustedContact" },
+      "description": "User-scoped Trusted Circle guardians and emergency dispatch contacts."
+    },
+    "/users/{userId}/safe_walks/{walkId}": {
+      "schema": { "$ref": "#/entities/SafeWalkSession" },
+      "description": "User-scoped Safe Walk accompaniment sessions."
+    },
+    "/users/{userId}/sos_incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/SosIncident" },
+      "description": "User-scoped SOS emergency protocol logs."
+    }
+  }
+}

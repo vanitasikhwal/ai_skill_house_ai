@@ -1,0 +1,65 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Kavach Light Scheme Tokens (faithful to Stitch design system)
+val KavachPrimary = Color(0xFF00685F)
+val KavachOnPrimary = Color(0xFFFFFFFF)
+val KavachPrimaryContainer = Color(0xFF008378)
+val KavachOnPrimaryContainer = Color(0xFFF4FFFC)
+val KavachPrimaryFixed = Color(0xFF89F5E7)
+val KavachPrimaryFixedDim = Color(0xFF6BD8CB)
+val KavachOnPrimaryFixed = Color(0xFF00201D)
+val KavachOnPrimaryFixedVariant = Color(0xFF005049)
+
+val KavachSecondary = Color(0xFFBA0035)
+val KavachOnSecondary = Color(0xFFFFFFFF)
+val KavachSecondaryContainer = Color(0xFFE21E49)
+val KavachOnSecondaryContainer = Color(0xFFFFFBFF)
+val KavachSecondaryFixed = Color(0xFFFFDADA)
+val KavachSecondaryFixedDim = Color(0xFFFFB3B6)
+val KavachOnSecondaryFixed = Color(0xFF40000C)
+val KavachOnSecondaryFixedVariant = Color(0xFF920028)
+
+val KavachTertiary = Color(0xFF006947)
+val KavachOnTertiary = Color(0xFFFFFFFF)
+val KavachTertiaryContainer = Color(0xFF00855B)
+val KavachOnTertiaryContainer = Color(0xFFF5FFF6)
+val KavachTertiaryFixed = Color(0xFF6FFBBE)
+val KavachTertiaryFixedDim = Color(0xFF4EDEA3)
+val KavachOnTertiaryFixed = Color(0xFF002113)
+val KavachOnTertiaryFixedVariant = Color(0xFF005236)
+
+val KavachError = Color(0xFFBA1A1A)
+val KavachOnError = Color(0xFFFFFFFF)
+val KavachErrorContainer = Color(0xFFFFDAD6)
+val KavachOnErrorContainer = Color(0xFF93000A)
+
+val KavachSurface = Color(0xFFF9F9FF)
+val KavachSurfaceBright = Color(0xFFF9F9FF)
+val KavachSurfaceDim = Color(0xFFCFDAF2)
+val KavachSurfaceContainerLowest = Color(0xFFFFFFFF)
+val KavachSurfaceContainerLow = Color(0xFFF0F3FF)
+val KavachSurfaceContainer = Color(0xFFE7EEFF)
+val KavachSurfaceContainerHigh = Color(0xFFDEE8FF)
+val KavachSurfaceContainerHighest = Color(0xFFD8E3FB)
+val KavachSurfaceVariant = Color(0xFFD8E3FB)
+
+val KavachOnSurface = Color(0xFF111C2D)
+val KavachOnSurfaceVariant = Color(0xFF3D4947)
+val KavachOutline = Color(0xFF6D7A77)
+val KavachOutlineVariant = Color(0xFFBCC9C6)
+
+val KavachInverseSurface = Color(0xFF263143)
+val KavachInverseOnSurface = Color(0xFFECF1FF)
+val KavachInversePrimary = Color(0xFF6BD8CB)
+
+// Dark Scheme counterparts
+val KavachDarkSurface = Color(0xFF0E1624)
+val KavachDarkSurfaceContainerLowest = Color(0xFF09101B)
+val KavachDarkSurfaceContainerLow = Color(0xFF141E2F)
+val KavachDarkSurfaceContainer = Color(0xFF1A2538)
+val KavachDarkSurfaceContainerHigh = Color(0xFF233046)
+val KavachDarkSurfaceContainerHighest = Color(0xFF2D3B53)
+val KavachDarkOnSurface = Color(0xFFECF1FF)
+val KavachDarkOnSurfaceVariant = Color(0xFFBCC9C6)

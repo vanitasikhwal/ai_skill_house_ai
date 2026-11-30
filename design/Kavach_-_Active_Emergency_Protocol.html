@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-container": "#f4fffc", "surface-variant": "#d8e3fb", "inverse-primary": "#6bd8cb", "on-surface": "#111c2d", "tertiary": "#006947", "outline-variant": "#bcc9c6", "error": "#ba1a1a", "inverse-surface": "#263143", "surface-bright": "#f9f9ff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#6bd8cb", "primary-container": "#008378", "surface": "#f9f9ff", "surface-container-low": "#f0f3ff", "on-error": "#ffffff", "tertiary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#005049", "on-tertiary-container": "#f5fff6", "on-background": "#111c2d", "on-secondary-fixed": "#40000c", "primary": "#00685f", "on-secondary": "#ffffff", "secondary-fixed": "#ffdada", "surface-container": "#e7eeff", "surface-container-highest": "#d8e3fb", "tertiary-container": "#00855b", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#00201d", "surface-dim": "#cfdaf2", "on-primary": "#ffffff", "secondary-fixed-dim": "#ffb3b6", "secondary": "#ba0035", "surface-container-high": "#dee8ff", "on-secondary-fixed-variant": "#920028", "surface-tint": "#006a61", "on-error-container": "#93000a", "outline": "#6d7a77", "on-tertiary-fixed-variant": "#005236", "background": "#f9f9ff", "on-surface-variant": "#3d4947", "secondary-container": "#e21e49", "primary-fixed": "#89f5e7", "on-secondary-container": "#fffbff", "inverse-on-surface": "#ecf1ff", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#002113" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1rem", "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "body-md": ["Inter"], "label-md": ["Inter"] }, fontSize: { "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "display-lg": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "fontWeight": "600" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "600" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-lg": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "label-md": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f9f9ff;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="w-full flex items-center justify-between px-space-md pt-2 pb-1 text-on-surface-variant"><span class="font-label-sm text-label-sm font-semibold tracking-normal text-on-surface">21:42</span><div class="flex items-center gap-1.5 text-on-surface"><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span><div class="flex items-center gap-0.5 ml-0.5"><span class="font-label-sm text-label-sm font-semibold text-on-surface">85%</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div></div><div class="h-14 px-space-sm flex items-center justify-between gap-space-sm"><div class="flex items-center gap-1 min-w-0"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface flex-shrink-0" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Kavach Logo" class="h-7 w-auto object-contain flex-shrink-0 ml-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuVDTcDg4edgaqyYOrkoNeY7Mk7c_4_fghJV5vB8wsC3XROANr5KdjGFWZBNm-AvO6LoSjpvnGQsf5iNIBKdkOSBPQvIRTX3xJp8_JymXH3Oqfjf_gp4I1u9VBNJpCRlhahqxDTMqkvRcEQp8fuILKRzdhC-K1Vh6r40_5a2vcdjMY5ycqJIYo55zR3CQrIcCaQlmApZ5gkUVv8kLiY9ltLk8qAAik0UByUX_nACk"/><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate pl-1">Active Emergency Protocol</h1></div><div class="flex items-center gap-2 flex-shrink-0 pr-space-xs"><button aria-label="Profile" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7Gf6hUp5SdEhG7OMB3o1Bg94jHQIemvAUw3XFY5E7i9nlkwZavgMr7yqVxJFs8TfedZl5Hddt5XHX75MUeSPQuS4_WEigUMF6qvbomDZi7D5SrStPy6V5SypHp5swNR5HRn4El0wBBKy8YCFKYGUWIcPhhOMY5VPzCgAlIb-t3xFaeYkaqG1tJ0iDRcr5FvNyQ0HrtXcmmd4CduAMsIAr1IByaZpBS5J_yd0UHLE"/></button></div></div></header><main class="flex flex-col relative w-full pt-20 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Urgent Protocol Broadcast Bar -->
+<div class="w-full bg-secondary text-on-secondary px-space-md py-space-sm flex items-center justify-between shadow-md">
+<div class="flex items-center gap-2">
+<span class="relative flex h-3.5 w-3.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-on-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-on-secondary"></span>
+</span>
+<span class="font-headline-sm text-headline-sm font-bold tracking-wider text-on-secondary flex items-center gap-1.5">
+        SOS ACTIVE <span class="opacity-60">•</span> <span id="sos-timer">00:42</span>
+</span>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full text-label-sm font-label-sm uppercase tracking-wider font-semibold">
+<span class="material-symbols-outlined text-[16px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">mic</span>
+      REC LIVE
+    </div>
+</div>
+<div class="px-space-md flex flex-col gap-space-md mt-space-md">
+<!-- Interactive Cancel / Mark Safe Slider Component -->
+<div class="w-full bg-surface-container-high rounded-full p-1.5 relative overflow-hidden shadow-inner select-none" id="slider-track">
+<div class="absolute inset-y-0 left-0 bg-primary/20 rounded-full w-14 transition-all duration-75" id="slider-progress"></div>
+<div class="w-full flex items-center justify-center pointer-events-none py-2.5">
+<span class="font-label-lg text-label-lg text-on-surface-variant font-semibold tracking-wide flex items-center gap-1 text-center">
+          SLIDE TO MARK SAFE
+          <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+<span class="material-symbols-outlined text-[18px] -ml-2">chevron_right</span>
+</span>
+</div>
+<div class="absolute left-1.5 top-1.5 bottom-1.5 w-12 bg-primary rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing shadow-md text-on-primary" id="slider-thumb">
+<span class="material-symbols-outlined text-[24px]" id="slider-icon">lock_open</span>
+</div>
+</div>
+<!-- Live Telemetry Status Checklist Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Emergency Protocol Active</h2>
+</div>
+<span class="bg-tertiary/10 text-tertiary px-2 py-0.5 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 4 SECURE CHANNELS
+        </span>
+</div>
+<!-- Checklist Items -->
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-lg">
+<div class="w-6 h-6 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">Live GPS broadcast synchronized</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shared with Priya, Rahul, Mom &amp; Police Command</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-lg">
+<div class="w-6 h-6 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-label-md text-label-md text-on-surface font-semibold">112 Helpline &amp; Rapid Unit</p>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.2 rounded font-label-sm text-label-sm font-semibold">#KV-8921</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated SOS packet received by state hub</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-lg">
+<div class="w-6 h-6 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Offline Cellular Burst Active</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Encrypted SMS beacon transmitting every 25s</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 bg-surface-container-low p-2.5 rounded-lg">
+<div class="w-6 h-6 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Cloud Audio &amp; Environmental Stream</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span>Encoding: <code class="font-mono text-primary font-semibold">REC_0042.aac</code></span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Tactical Map Container -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">near_me</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Live Telemetry &amp; Geo-Pin</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">speed</span>
+<span>4.2 km/h • North-East</span>
+</div>
+</div>
+<!-- Static Map Integration Preview -->
+<div class="relative w-full h-56 rounded-lg overflow-hidden bg-surface-container" data-location="MG Road near Metro Station, Pune" style="">
+<div class="w-full h-full bg-cover bg-center" data-alt="High-contrast top-down clean vector city road layout at night around MG Road Pune, showing crisp roads, glowing safe teal corridors, and street grid under minimal lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgvpIFmg6ZZN1zJJQECR3Rz-3uStM7Ns2YXlSU73g77ZYkB-vIr57r_NffdYBlOjQyeo2VYAaMnUYsDDXZiAt0tjrOhH-e-P2swOfN3n4FjhPTi5Qs2BKumYj0WxiIDKHohop2fD2DKCCrI4x1mv2tl-y4zJXnwwSBXNT78JAS9XDkgzwOY5QXseumzB7ZJjp0itXeakjJCSwRQfysH0mQCSIIDkAHQh5-4SAKtaU')">
+<!-- Direction Cone & Pulsing Beacon Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Pulsing Wave Rings -->
+<div class="absolute w-24 h-24 rounded-full bg-secondary/20 animate-ping"></div>
+<div class="absolute w-16 h-16 rounded-full bg-secondary/30"></div>
+<!-- Pin Center Marker -->
+<div class="relative w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">person_pin</span>
+</div>
+</div>
+<!-- Street Floating Pill -->
+<div class="absolute top-2.5 left-2.5 right-2.5 bg-surface/90 backdrop-blur-md rounded-lg p-2 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0">fmd_bad</span>
+<p class="font-label-md text-label-md font-semibold text-on-surface truncate">MG Road near Metro Station, Pune</p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-1.5 py-0.5 rounded font-mono flex-shrink-0">ACC: ±3m</span>
+</div>
+<!-- Map Overlaid Action Triggers -->
+<div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center gap-2">
+<button class="flex-1 bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold py-2.5 px-3 rounded-lg shadow-md flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors active:scale-95" id="copy-btn">
+<span class="material-symbols-outlined text-[18px] text-primary">link</span>
+<span id="copy-text">Copy Live URL</span>
+</button>
+<a class="flex-1 bg-secondary text-on-secondary font-label-md text-label-md font-bold py-2.5 px-3 rounded-lg shadow-md flex items-center justify-center gap-1.5 hover:bg-secondary-container transition-colors active:scale-95" href="tel:112">
+<span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+<span>Call 112 Direct</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Circle / Trusted Contacts Mesh -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Emergency Circle (4)</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Connected Live
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Contact 1: Mom -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Portrait of an Indian middle-aged loving mother with a warm and reassuring expression, soft neutral lighting, natural and lifelike." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsDQrQqHLvA8p3iqu_by2DnsVL-A5_ikrn-d7XOyRIRUG7mLyBJdDjjCr4DRO7ZFXo70uIqjsxLck3diqiua7VmG92TchoCgt54csC8axHg1xarF5t9xo0lzhs2pyDfLl94eks1law6ENafpMT71XD5ZDFsj2al_d7QwWmC2obtmm9i11i0Jtb-Mb4h8IpXZlZ-lRE7NLj_4IxJrEMKjoyn_IP-fL9MAjRtjfEjCM"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">Mom</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Primary Guard</span>
+</div>
+</div>
+<div class="bg-surface-container text-on-surface-variant px-2 py-1 rounded text-label-sm font-label-sm flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">visibility</span>
+<span class="truncate">Live • 50m ago</span>
+</div>
+</div>
+<!-- Contact 2: Priya -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young Indian female professional with eyeglasses, attentive and sharp expression, warm ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Vg_K0s_sh6FxrcpXhMpjMKD-nndrcT4PeDN-hvurf6d_T6F4YTaEetm7UgKouGWim1xAqRaTw7wSOOS0SCYHx4KJ6AYxVda1SD6wXT8ilHM8vYs1vT5ArpycROLE0_qM38y7CZFQte5BdZiJdLwzjtcaZJO7ehdACAz-bJ8jdGfGXkV_CcEwj3OdAITxj-qQOE2kinWp8xlGZNtW6JqDa2ojPMcIUc6bkABNexg"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">Priya</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Roommate</span>
+</div>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed px-2 py-1 rounded text-label-sm font-label-sm flex items-center gap-1 truncate font-semibold">
+<span class="material-symbols-outlined text-[14px] text-secondary">phone</span>
+<span class="truncate">On Call with 112</span>
+</div>
+</div>
+<!-- Contact 3: Rahul -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a young Indian man in a casual navy jacket, looking alert and focused, softly lit outdoor background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxJQV5jxGrFNlcqJTOTDDJGnwsIZnexuNAQjYd2MDFzCp_Sc8dm8GzHnnbx741A8aVTI-lLZB3ObeUhSTbxaloWg7KU4L4_JiJxyMZq6imLDNsagp3Wu2E34B1BrhqXBjEhnVtPnjz7s78ZLjNmfSsEshdUDbvtWqkCPJuCcctUXVuRo-ButMsG8xWaUQdYEplyCqjnEK1KUqwVe8EUU8UlBKDfnK6lR85ysKSSeE"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">Rahul</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Brother</span>
+</div>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded text-label-sm font-label-sm flex items-center gap-1 truncate font-semibold">
+<span class="material-symbols-outlined text-[14px] text-tertiary">directions_car</span>
+<span class="truncate">En Route • 1.2km</span>
+</div>
+</div>
+<!-- Contact 4: Kavach Command -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_police</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">Kavach Help</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Central Hub</span>
+</div>
+</div>
+<div class="bg-primary/10 text-primary px-2 py-1 rounded text-label-sm font-label-sm flex items-center gap-1 truncate font-semibold">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+<span class="truncate">Patrol Dispatched</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic Real-time Elapsed Emergency Timer
+  (function () {
+    let seconds = 42;
+    const timerEl = document.getElementById('sos-timer');
+    if (timerEl) {
+      setInterval(() => {
+        seconds++;
+        const mins = Math.floor(seconds / 60);
+        const remSecs = seconds % 60;
+        timerEl.textContent = 
+          String(mins).padStart(2, '0') + ':' + String(remSecs).padStart(2, '0');
+      }, 1000);
+    }
+  })();
+
+  // Copy tracking link micro-interaction
+  (function () {
+    const copyBtn = document.getElementById('copy-btn');
+    const copyText = document.getElementById('copy-text');
+    if (copyBtn && copyText) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('https://kavach.safety/track/live-kv8921').catch(() => {});
+        copyText.textContent = 'Copied Link!';
+        setTimeout(() => {
+          copyText.textContent = 'Copy Live URL';
+        }, 2200);
+      });
+    }
+  })();
+
+  // Touch & Pointer Gesture Logic for Slide-To-Mark-Safe Slider
+  (function () {
+    const track = document.getElementById('slider-track');
+    const thumb = document.getElementById('slider-thumb');
+    const progress = document.getElementById('slider-progress');
+    const icon = document.getElementById('slider-icon');
+    if (!track || !thumb || !progress || !icon) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let maxDistance = 0;
+
+    const computeMax = () => {
+      maxDistance = track.clientWidth - thumb.clientWidth - 12;
+    };
+
+    window.addEventListener('resize', computeMax);
+    computeMax();
+
+    const onStart = (e) => {
+      isDragging = true;
+      startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+      computeMax();
+      thumb.style.transition = 'none';
+      progress.style.transition = 'none';
+    };
+
+    const onMove = (e) => {
+      if (!isDragging) return;
+      const currentX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+      let diff = currentX - startX;
+      if (diff < 0) diff = 0;
+      if (diff > maxDistance) diff = maxDistance;
+
+      thumb.style.transform = `translateX(${diff}px)`;
+      progress.style.width = `${diff + 48}px`;
+
+      if (diff >= maxDistance * 0.9) {
+        icon.textContent = 'lock';
+      } else {
+        icon.textContent = 'lock_open';
+      }
+    };
+
+    const onEnd = (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const currentX = (e.type.includes('touch') ? (e.changedTouches[0]?.clientX || 0) : e.clientX);
+      const diff = currentX - startX;
+
+      if (diff >= maxDistance * 0.85) {
+        // Successful Safe State Activation
+        thumb.style.transform = `translateX(${maxDistance}px)`;
+        progress.style.width = '100%';
+        thumb.classList.remove('bg-primary');
+        thumb.classList.add('bg-tertiary');
+        icon.textContent = 'check';
+        setTimeout(() => {
+          alert('Safety protocol resolved. Guardian contacts and responders notified that you are safe.');
+        }, 150);
+      } else {
+        // Snap back
+        thumb.style.transition = 'transform 0.25s ease-out';
+        progress.style.transition = 'width 0.25s ease-out';
+        thumb.style.transform = 'translateX(0px)';
+        progress.style.width = '3.5rem';
+        icon.textContent = 'lock_open';
+      }
+    };
+
+    thumb.addEventListener('mousedown', onStart);
+    thumb.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('mouseup', onEnd);
+    window.addEventListener('touchend', onEnd);
+  })();
+</script><div class="fixed bottom-0 w-full pb-1 pt-2 pointer-events-none flex justify-center"><div class="w-32 h-1 rounded-full bg-on-surface/20"></div></div></main></body></html>
